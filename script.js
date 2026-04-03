@@ -1,4 +1,14 @@
-/* ========== SCROLL ANIMATIONS ========== */
+/* ========== MOBILE NAV TOGGLE ========== */
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+}
+
+/* ========== SCROLL REVEAL ANIMATIONS ========== */
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -10,7 +20,7 @@ const observer = new IntersectionObserver(
   { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
 );
 
-document.querySelectorAll('.timeline-card').forEach((card) => observer.observe(card));
+document.querySelectorAll('.content-card').forEach((card) => observer.observe(card));
 
 /* ========== CAROUSELS ========== */
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {
@@ -82,7 +92,7 @@ const lbImg = lightbox.querySelector('img');
 const lbClose = lightbox.querySelector('.lightbox-close');
 
 // Click on carousel images and single photos to open lightbox
-document.querySelectorAll('.carousel-track img, .card-photos .single-photo').forEach((img) => {
+document.querySelectorAll('.carousel-track img, .card-photos .single-photo, .photo-grid img').forEach((img) => {
   img.addEventListener('click', () => {
     lbImg.src = img.src;
     lbImg.alt = img.alt;
